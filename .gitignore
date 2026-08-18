@@ -1,0 +1,22 @@
+# Local environments and Python caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# User-provided/copyrighted source material
+JEE.zip
+*.zip
+work/
+
+# Generated workbooks, reports, OCR caches, and run state
+output/
+state/
+logs/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+

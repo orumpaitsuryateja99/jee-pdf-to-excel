@@ -1,0 +1,23 @@
+# Fully open-source, fully local. No API keys, no hosted services.
+# Versions are the ones this pipeline was built and tested against (macOS,
+# Python 3.13). Pin them for reproducibility; newer patch releases are fine.
+#
+# package     version    licence          role
+# ---------------------------------------------------------------------------
+pymupdf==1.28.2       # AGPL-3.0        PDF parsing, page rendering, region crops
+pdfplumber==0.11.7    # MIT             cross-checking text layout during development
+pikepdf==9.13.0       # MPL-2.0         repairing damaged PDFs (3 files in this corpus)
+openpyxl==3.1.5       # MIT             .xlsx generation with embedded, anchored images
+pillow==12.0.0        # MIT-CMU (HPND)  image scaling / re-encoding of crops
+numpy==2.3.5          # BSD-3-Clause    array maths used by image handling
+pytest==9.0.1         # MIT             test suite
+
+# System package (install separately, see README):
+#   tesseract 5.x      Apache-2.0       local OCR engine + eng traineddata
+#
+# NOTE ON PyMuPDF's LICENCE: PyMuPDF is AGPL-3.0. That is fine for internal /
+# personal use and for open-sourcing this project under a compatible licence.
+# If you ever want to ship this pipeline inside closed-source software, either
+# buy an Artifex commercial licence or swap the PDF layer for pypdfium2
+# (BSD-3-Clause) - the code touching PyMuPDF is confined to jeepipe/pdfio.py
+# and the region geometry in jeepipe/families/.
